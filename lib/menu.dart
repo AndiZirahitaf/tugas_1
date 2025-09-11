@@ -71,7 +71,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 140,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +80,6 @@ class _MenuState extends State<Menu> {
                               backgroundColor: Colors.brown,
                               child: Icon(Icons.people, color: Colors.white),
                             ),
-                            // Icon(Icons.calculate, size: 40),
                             SizedBox(height: 8),
                             Text(
                               'List Anggota',
@@ -89,7 +88,6 @@ class _MenuState extends State<Menu> {
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            // SizedBox(height: 2),
                             Text(
                               'Para cecenguk behind the scene',
                               style: TextStyle(fontSize: 12),
@@ -119,7 +117,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 140,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,7 +126,6 @@ class _MenuState extends State<Menu> {
                               backgroundColor: Colors.brown,
                               child: Icon(Icons.calculate, color: Colors.white),
                             ),
-                            // Icon(Icons.calculate, size: 40),
                             SizedBox(height: 8),
                             Text(
                               'Kalkulator Sederhana',
@@ -137,10 +134,10 @@ class _MenuState extends State<Menu> {
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            // SizedBox(height: 2),
                             Text(
                               'Hitung dua angka dengan operasi',
                               style: TextStyle(fontSize: 12),
+                              maxLines: 2,
                             ),
                           ],
                         ),
@@ -172,7 +169,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 140,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -223,7 +220,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 140,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,

@@ -52,7 +52,7 @@ class _CalcPageState extends State<CalcPage> {
             children: <Widget>[
               Text(
                 'Kalkulator Sederhana',
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w300),
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
               ),
               SizedBox(height: 30),
               TextFormField(
