@@ -62,10 +62,10 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('images/logo.png', height: 150),
+            Image.asset('images/kalkulator.png', height: 100),
             Text(
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
-              "KOPI RIO",
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+              "Login",
             ),
             const SizedBox(height: 20),
             TextField(
@@ -89,24 +89,33 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
             const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: _login,
-              style: ElevatedButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: Colors.brown,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 100,
-                  vertical: 20,
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _login,
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.brown,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 100,
+                        vertical: 20,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      elevation: 2,
+                    ),
+                    child: const Text(
+                      'Login',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                elevation: 2,
-              ),
-              child: const Text(
-                'Login',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
+              ],
             ),
           ],
         ),
