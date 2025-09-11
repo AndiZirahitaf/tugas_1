@@ -9,9 +9,9 @@ class CalcPage extends StatefulWidget {
 }
 
 class _CalcPageState extends State<CalcPage> {
-  int _bilPertama = 0;
-  int _bilKedua = 0;
-  int _hasil = 0;
+  double _bilPertama = 0;
+  double _bilKedua = 0;
+  double _hasil = 0;
 
   void tambah() {
     setState(() {
@@ -34,9 +34,9 @@ class _CalcPageState extends State<CalcPage> {
   void bagi() {
     setState(() {
       if (_bilKedua != 0) {
-        _hasil = _bilPertama ~/ _bilKedua;
+        _hasil = _bilPertama / _bilKedua;
       } else {
-        _hasil = 0;
+        _hasil = double.nan; // biar keliatan invalid
       }
     });
   }
@@ -76,7 +76,7 @@ class _CalcPageState extends State<CalcPage> {
                 keyboardType: TextInputType.number,
                 onChanged: (value) {
                   setState(() {
-                    _bilPertama = int.tryParse(value) ?? 0;
+                    _bilPertama = double.tryParse(value) ?? 0;
                   });
                 },
               ),
@@ -92,7 +92,7 @@ class _CalcPageState extends State<CalcPage> {
                 keyboardType: TextInputType.number,
                 onChanged: (value) {
                   setState(() {
-                    _bilKedua = int.tryParse(value) ?? 0;
+                    _bilKedua = double.tryParse(value) ?? 0;
                   });
                 },
               ),
@@ -125,7 +125,8 @@ class _CalcPageState extends State<CalcPage> {
                   ],
                 ),
                 child: Text(
-                  'Hasil: $_hasil',
+                  // tampilkan 2 angka di belakang koma
+                  'Hasil: ${_hasil.toStringAsFixed(2)}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 20,
