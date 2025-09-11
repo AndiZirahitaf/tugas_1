@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
       ),
       home: const MyHomePage(title: 'Aplikasi Tugas 1 PAM'),
       debugShowCheckedModeBanner: false,
@@ -69,7 +69,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const Menu(title: "Menu"),
+                    builder: (context) => const Menu(title: "Home"),
                   ),
                 );
               },
@@ -77,7 +77,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 foregroundColor: Colors.white,
                 backgroundColor: Colors.brown,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 160,
+                  horizontal: 100,
                   vertical: 20,
                 ),
                 shape: RoundedRectangleBorder(

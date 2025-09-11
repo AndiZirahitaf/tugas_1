@@ -19,6 +19,19 @@ class _MenuState extends State<Menu> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
+        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+              // Add your logout logic here
+              Navigator.of(context).pop();
+              // Or navigate to login page with:
+              // Navigator.of(context).pushReplacementNamed('/login');
+            },
+            tooltip: 'Logout',
+          ),
+        ],
       ),
       body: Center(
         child: Column(
