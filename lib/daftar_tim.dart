@@ -12,7 +12,7 @@ class _DaftarTimState extends State<DaftarTim> {
   // Data anggota tim
   final List<Map<String, String>> anggotaTim = [
     {
-      'nama': 'Umar Andika',
+      'nama': 'Umar ',
       'nim': '124230081',
       'foto': 'images/umar.jpg', // Sesuaikan dengan nama file foto
     },

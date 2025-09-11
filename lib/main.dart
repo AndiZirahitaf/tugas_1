@@ -31,7 +31,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-   final _usernameController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
 
   void _login() {
@@ -41,9 +41,7 @@ class _MyHomePageState extends State<MyHomePage> {
     if (username == "admin" && password == "12345") {
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (context) => const Menu(title: "Menu"),
-        ),
+        MaterialPageRoute(builder: (context) => const Menu(title: "Menu")),
       );
     } else {
       // Munculin pesan error
@@ -55,6 +53,7 @@ class _MyHomePageState extends State<MyHomePage> {
       );
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -91,7 +90,7 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             const SizedBox(height: 24),
             ElevatedButton(
-              onPressed: _login, 
+              onPressed: _login,
               style: ElevatedButton.styleFrom(
                 foregroundColor: Colors.white,
                 backgroundColor: Colors.brown,
