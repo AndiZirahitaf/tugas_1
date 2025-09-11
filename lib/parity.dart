@@ -9,15 +9,22 @@ class Parity extends StatefulWidget {
 }
 
 class _ParityState extends State<Parity> {
-  int _bil = 0;
+  int? _bil;
   String _hasil = "";
+  String _error = "";
 
   void cek() {
     setState(() {
-      if (_bil % 2 == 0) {
-        _hasil = "Genap";
+      if (_bil == null) {
+        _hasil = "";
+        _error = "Input tidak valid! Masukkan bilangan bulat.";
       } else {
-        _hasil = "Ganjil";
+        _error = "";
+        if (_bil! % 2 == 0) {
+          _hasil = "Genap";
+        } else {
+          _hasil = "Ganjil";
+        }
       }
     });
   }
@@ -53,11 +60,14 @@ class _ParityState extends State<Parity> {
                   ),
                   labelText: 'Masukkan Bilangan',
                   prefixIcon: const Icon(Icons.numbers, color: Colors.blue),
+                  errorText: _error.isNotEmpty ? _error : null,
                 ),
                 keyboardType: TextInputType.number,
                 onChanged: (value) {
                   setState(() {
-                    _bil = int.tryParse(value) ?? 0;
+                    _bil = int.tryParse(value); // null kalau bukan angka
+                    _error = "";
+                    _hasil = "";
                   });
                 },
               ),
@@ -81,31 +91,32 @@ class _ParityState extends State<Parity> {
                 ),
               ),
               const SizedBox(height: 30),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: Colors.blue, width: 1.5),
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.blue.withOpacity(0.2),
-                      blurRadius: 6,
-                      offset: const Offset(0, 3),
+              if (_hasil.isNotEmpty) // hanya muncul kalau ada hasil
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: Colors.blue, width: 1.5),
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.blue.withOpacity(0.2),
+                        blurRadius: 6,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: Text(
+                    'Hasil: $_hasil',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.blue[800],
                     ),
-                  ],
-                ),
-                child: Text(
-                  'Hasil: $_hasil',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.blue[800],
                   ),
                 ),
-              ),
             ],
           ),
         ),

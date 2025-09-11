@@ -11,26 +11,31 @@ class Sum extends StatefulWidget {
 class _SumState extends State<Sum> {
   final TextEditingController _inputController = TextEditingController();
   String _result = '0';
+  String _error = "";
 
   void _calculateSum() {
-    try {
-      final inputString = _inputController.text.replaceAll(' ', ',');
-      final numbers = inputString
-          .split(',')
-          .where((s) => s.trim().isNotEmpty)
-          .map((s) => double.parse(s.trim()))
-          .toList();
+    final inputString = _inputController.text.replaceAll(' ', ',');
+    final parts = inputString.split(',').where((s) => s.trim().isNotEmpty);
 
-      final sum = numbers.fold<double>(0, (prev, curr) => prev + curr);
-
-      setState(() {
-        _result = sum.toString();
-      });
-    } catch (e) {
-      setState(() {
-        _result = 'Format input tidak valid';
-      });
+    final numbers = <double>[];
+    for (var s in parts) {
+      final parsed = double.tryParse(s.trim());
+      if (parsed == null) {
+        setState(() {
+          _error = "Input tidak valid! Gunakan angka dipisahkan koma/spasi.";
+          _result = "0";
+        });
+        return; // stop kalau ada error
+      }
+      numbers.add(parsed);
     }
+
+    final sum = numbers.fold<double>(0, (prev, curr) => prev + curr);
+
+    setState(() {
+      _error = "";
+      _result = sum.toStringAsFixed(2);
+    });
   }
 
   @override
@@ -66,9 +71,16 @@ class _SumState extends State<Sum> {
                   labelText: 'Masukkan angka',
                   hintText: 'Contoh: 1, 2, 3 atau dipisah spasi',
                   prefixIcon: const Icon(Icons.numbers, color: Colors.blue),
+                  errorText: _error.isNotEmpty ? _error : null,
                 ),
                 keyboardType: TextInputType.number,
                 maxLines: 2,
+                onChanged: (value) {
+                  setState(() {
+                    _error = ""; // reset error pas user mengetik lagi
+                    _result = "0";
+                  });
+                },
               ),
               const SizedBox(height: 20),
               SizedBox(
