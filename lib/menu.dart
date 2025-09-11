@@ -71,7 +71,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 160,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,7 +119,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 160,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,7 +172,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 160,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -223,7 +223,7 @@ class _MenuState extends State<Menu> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         padding: const EdgeInsets.all(12.0),
-                        height: 120,
+                        height: 160,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,

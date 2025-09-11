@@ -96,11 +96,8 @@ class _MyHomePageState extends State<MyHomePage> {
                     onPressed: _login,
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.brown,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 100,
-                        vertical: 20,
-                      ),
+                      backgroundColor: Colors.blue.shade900,
+                      padding: const EdgeInsets.symmetric(vertical: 20),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
