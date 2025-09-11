@@ -63,6 +63,7 @@ class _MyHomePageState extends State<MyHomePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset('images/kalkulator.png', height: 100),
+            const SizedBox(height: 40),
             Text(
               style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
               "Login",

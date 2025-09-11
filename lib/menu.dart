@@ -16,22 +16,23 @@ class _MenuState extends State<Menu> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.blue[50],
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+        backgroundColor: Colors.blue,
+        title: Text(widget.title, style: const TextStyle(color: Colors.white)),
+        centerTitle: true,
+        titleTextStyle: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout),
+            icon: const Icon(Icons.logout, color: Colors.white),
             onPressed: () {
-              // Add your logout logic here
               Navigator.of(context).pop();
-              // Or navigate to login page with:
-              // Navigator.of(context).pushReplacementNamed('/login');
             },
             padding: const EdgeInsets.only(right: 20.0),
-            hoverColor: Colors.transparent,
             tooltip: 'Logout',
           ),
         ],
@@ -39,18 +40,20 @@ class _MenuState extends State<Menu> {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          // mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(8.0, 30.0, 8.0, 10.0),
               child: Text(
                 "Daftar Menu",
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.blue[900],
+                ),
               ),
             ),
             Row(
-              // mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Expanded(
                   child: Card(
@@ -67,8 +70,9 @@ class _MenuState extends State<Menu> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.brown[200]!),
+                          border: Border.all(color: Colors.blue[200]!),
                           borderRadius: BorderRadius.circular(12),
+                          color: Colors.white,
                         ),
                         padding: const EdgeInsets.all(12.0),
                         height: 160,
@@ -77,10 +81,9 @@ class _MenuState extends State<Menu> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: const [
                             CircleAvatar(
-                              backgroundColor: Colors.brown,
+                              backgroundColor: Colors.blue,
                               child: Icon(Icons.people, color: Colors.white),
                             ),
-                            // Icon(Icons.calculate, size: 40),
                             SizedBox(height: 8),
                             Text(
                               'List Anggota',
@@ -89,7 +92,6 @@ class _MenuState extends State<Menu> {
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            // SizedBox(height: 2),
                             Text(
                               'Para cecenguk behind the scene',
                               style: TextStyle(fontSize: 12),
@@ -115,8 +117,9 @@ class _MenuState extends State<Menu> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.brown[200]!),
+                          border: Border.all(color: Colors.blue[200]!),
                           borderRadius: BorderRadius.circular(12),
+                          color: Colors.white,
                         ),
                         padding: const EdgeInsets.all(12.0),
                         height: 160,
@@ -125,10 +128,9 @@ class _MenuState extends State<Menu> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: const [
                             CircleAvatar(
-                              backgroundColor: Colors.brown,
+                              backgroundColor: Colors.blue,
                               child: Icon(Icons.calculate, color: Colors.white),
                             ),
-                            // Icon(Icons.calculate, size: 40),
                             SizedBox(height: 8),
                             Text(
                               'Kalkulator Sederhana',
@@ -137,7 +139,6 @@ class _MenuState extends State<Menu> {
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            // SizedBox(height: 2),
                             Text(
                               'Hitung dua angka dengan operasi',
                               style: TextStyle(fontSize: 12),
@@ -151,7 +152,6 @@ class _MenuState extends State<Menu> {
               ],
             ),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Expanded(
                   child: Card(
@@ -168,8 +168,9 @@ class _MenuState extends State<Menu> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.brown[200]!),
+                          border: Border.all(color: Colors.blue[200]!),
                           borderRadius: BorderRadius.circular(12),
+                          color: Colors.white,
                         ),
                         padding: const EdgeInsets.all(12.0),
                         height: 160,
@@ -178,13 +179,12 @@ class _MenuState extends State<Menu> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: const [
                             CircleAvatar(
-                              backgroundColor: Colors.brown,
+                              backgroundColor: Colors.blue,
                               child: Icon(
                                 Icons.compare_arrows,
                                 color: Colors.white,
                               ),
                             ),
-                            // Icon(Icons.calculate, size: 40),
                             SizedBox(height: 8),
                             Text(
                               'Parity Checker',
@@ -193,7 +193,6 @@ class _MenuState extends State<Menu> {
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            // SizedBox(height: 2),
                             Text(
                               'Cek bilangan ganjil atau genap',
                               style: TextStyle(fontSize: 12),
@@ -219,8 +218,9 @@ class _MenuState extends State<Menu> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.brown[200]!),
+                          border: Border.all(color: Colors.blue[200]!),
                           borderRadius: BorderRadius.circular(12),
+                          color: Colors.white,
                         ),
                         padding: const EdgeInsets.all(12.0),
                         height: 160,
@@ -229,10 +229,9 @@ class _MenuState extends State<Menu> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: const [
                             CircleAvatar(
-                              backgroundColor: Colors.brown,
+                              backgroundColor: Colors.blue,
                               child: Icon(Icons.numbers, color: Colors.white),
                             ),
-                            // Icon(Icons.calculate, size: 40),
                             SizedBox(height: 8),
                             Text(
                               'Jumlah Total Angka',
@@ -241,7 +240,6 @@ class _MenuState extends State<Menu> {
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            // SizedBox(height: 2),
                             Text(
                               'Hitung total dari beberapa angka',
                               style: TextStyle(fontSize: 12),
