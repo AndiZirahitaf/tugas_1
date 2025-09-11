@@ -63,10 +63,10 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('images/logo.png', height: 150),
+            Image.asset('images/kalkulator.png', height: 100),
             Text(
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
-              "KOPI RIO",
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+              "Login",
             ),
             const SizedBox(height: 20),
             TextField(
@@ -94,7 +94,7 @@ class _MyHomePageState extends State<MyHomePage> {
               onPressed: _login, 
               style: ElevatedButton.styleFrom(
                 foregroundColor: Colors.white,
-                backgroundColor: Colors.brown,
+                backgroundColor: Color (0xFF274193),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 100,
                   vertical: 20,
