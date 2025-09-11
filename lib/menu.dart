@@ -142,6 +142,7 @@ class _MenuState extends State<Menu> {
                             Text(
                               'Hitung dua angka dengan operasi',
                               style: TextStyle(fontSize: 12),
+                              maxLines: 2,
                             ),
                           ],
                         ),
