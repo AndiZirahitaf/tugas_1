@@ -39,7 +39,7 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('../images/logo.png', height: 150),
+            Image.asset('images/logo.png', height: 150),
             Text(
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
               "KOPI RIO",
