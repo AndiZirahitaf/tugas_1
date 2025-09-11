@@ -17,6 +17,7 @@ class _MenuState extends State<Menu> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
         titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
@@ -29,82 +30,229 @@ class _MenuState extends State<Menu> {
               // Or navigate to login page with:
               // Navigator.of(context).pushReplacementNamed('/login');
             },
+            padding: const EdgeInsets.only(right: 20.0),
+            hoverColor: Colors.transparent,
             tooltip: 'Logout',
           ),
         ],
       ),
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          // mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const DaftarTim(title: "Daftar Tim"),
-                  ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
-                fixedSize: const Size(200, 40),
-                foregroundColor: Colors.white,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8.0, 30.0, 8.0, 10.0),
+              child: Text(
+                "Daftar Menu",
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
               ),
-              child: const Text("Menu Peserta"),
             ),
-            SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CalcPage(title: "Kalkulator"),
+            Row(
+              // mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Card(
+                    margin: const EdgeInsets.all(8.0),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const DaftarTim(title: "List Anggota"),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.brown[200]!),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.all(12.0),
+                        height: 120,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: const [
+                            CircleAvatar(
+                              backgroundColor: Colors.brown,
+                              child: Icon(Icons.people, color: Colors.white),
+                            ),
+                            // Icon(Icons.calculate, size: 40),
+                            SizedBox(height: 8),
+                            Text(
+                              'List Anggota',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            // SizedBox(height: 2),
+                            Text(
+                              'Para cecenguk behind the scene',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
-                fixedSize: const Size(200, 40),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text("Menu Kalkulasi"),
+                ),
+                Expanded(
+                  child: Card(
+                    margin: const EdgeInsets.all(8.0),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const CalcPage(title: "Kalkulator Sederhana"),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.brown[200]!),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.all(12.0),
+                        height: 120,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: const [
+                            CircleAvatar(
+                              backgroundColor: Colors.brown,
+                              child: Icon(Icons.calculate, color: Colors.white),
+                            ),
+                            // Icon(Icons.calculate, size: 40),
+                            SizedBox(height: 8),
+                            Text(
+                              'Kalkulator Sederhana',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            // SizedBox(height: 2),
+                            Text(
+                              'Hitung dua angka dengan operasi',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        const Parity(title: "Ganjil atau Genap?"),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Card(
+                    margin: const EdgeInsets.all(8.0),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const Parity(title: "Parity Checker"),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.brown[200]!),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.all(12.0),
+                        height: 120,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: const [
+                            CircleAvatar(
+                              backgroundColor: Colors.brown,
+                              child: Icon(
+                                Icons.compare_arrows,
+                                color: Colors.white,
+                              ),
+                            ),
+                            // Icon(Icons.calculate, size: 40),
+                            SizedBox(height: 8),
+                            Text(
+                              'Parity Checker',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            // SizedBox(height: 2),
+                            Text(
+                              'Cek bilangan ganjil atau genap',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
-                fixedSize: const Size(200, 40),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text("Menu Ganjil Genap"),
-            ),
-            SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        const Sum(title: "Jumlah Total Angka"),
+                ),
+                Expanded(
+                  child: Card(
+                    margin: const EdgeInsets.all(8.0),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const Sum(title: "Jumlah Total Angka"),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.brown[200]!),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.all(12.0),
+                        height: 120,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: const [
+                            CircleAvatar(
+                              backgroundColor: Colors.brown,
+                              child: Icon(Icons.numbers, color: Colors.white),
+                            ),
+                            // Icon(Icons.calculate, size: 40),
+                            SizedBox(height: 8),
+                            Text(
+                              'Jumlah Total Angka',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            // SizedBox(height: 2),
+                            Text(
+                              'Hitung total dari beberapa angka',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
-                fixedSize: const Size(200, 40),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text("Menu Sum"),
+                ),
+              ],
             ),
           ],
         ),
